@@ -1,42 +1,39 @@
-import React, { useContext, useEffect } from 'react'
-import { UserContext } from '../../UserContext'
-import axios from 'axios'
-import { base_url } from '../../utils/constants'
-import { useNavigate } from 'react-router-dom'
+import React, { useContext, useEffect } from "react";
+import { UserContext } from "../../UserContext";
+import axios from "axios";
+import { base_url } from "../../utils/constants";
+import { useNavigate } from "react-router-dom";
 
 const useGetUserInfo = () => {
- const [loading, setLoading] = React.useState(true)
- const {user, setUser} = useContext(UserContext)
- const navigate = useNavigate()
+  const [loading, setLoading] = React.useState(true);
+  const { user, setUser } = useContext(UserContext);
+  const navigate = useNavigate();
 
- const getInfo = async ()=> {
-    setLoading(true)
+  const getInfo = async () => {
+    setLoading(true);
     try {
-        const response = await axios.get(`${base_url}/user/userInfo`, {withCredentials: true})
-        const data = response.data
-        setUser(data.user)
-       
+      const response = await axios.get(`${base_url}/user/userInfo`, { withCredentials: true });
+      const data = response.data;
+      setUser(data.user);
     } catch (error) {
-        navigate("/login")
-        console.log(err?.response?.data?.message || err?.response?.data?.error || "An error occurred during login");
-        
+      console.log(error?.response?.data?.message || error?.response?.data?.error || error.message);
+      navigate("/login");
     } finally {
-        setLoading(false)
+      setLoading(false);
     }
- }
+  };
 
- useEffect(()=> {
-    getInfo()
- }, [])
+  useEffect(() => {
+    getInfo();
+  }, []);
 
- useEffect(()=> {
-    if(user && !user.role ){
-        navigate("/login")
+  useEffect(() => {
+    if (user && !user.role) {
+      navigate("/login");
     }
- }, [user])
+  }, [user]);
 
+  return { loading };
+};
 
- return {loading}
-}
-
-export default useGetUserInfo
+export default useGetUserInfo;
