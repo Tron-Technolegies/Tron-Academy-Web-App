@@ -1,4 +1,6 @@
+// Set VITE_API_URL in a .env file to override (e.g. http://localhost:3000/api/v1)
 export const base_url =
-  process.env.NODE_ENV === "development"
-    ? "https://api.tronacademy.in/api/v1"
-    : " https://academyappbackend-wsi3.onrender.com/api/v1";
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:3000/api/v1"
+    : "https://academyappbackend-wsi3.onrender.com/api/v1");
